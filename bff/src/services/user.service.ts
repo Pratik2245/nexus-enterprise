@@ -48,7 +48,7 @@ export const getUserById = async (id: number) => {
     const user = await userRepository.findUserById(id);
 
     if (!user) {
-        throw new AppError(404, 'User not found');
+        throw new AppError(404, "User Not Found");
     }
 
     return user;
