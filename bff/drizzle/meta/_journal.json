@@ -15,6 +15,13 @@
       "when": 1793476812541,
       "tag": "0001_update-user-identity",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795276386709,
+      "tag": "0002_create-projects-table",
+      "breakpoints": true
     }
   ]
 }
