@@ -47,7 +47,7 @@ describe('Project Service Unit Tests', () => {
 
     it('should throw 404 when project does not exist', async () => {
         vi.mocked(projectRepository.findProjectById)
-            .mockResolvedValue(undefined);
+            .mockResolvedValue(undefined as never);
 
         await expect(
             projectService.getProjectById(999),

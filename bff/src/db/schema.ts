@@ -6,6 +6,7 @@ import {
     timestamp,
     uniqueIndex,
     text,
+    integer,
     date,
     pgEnum,
 } from 'drizzle-orm/pg-core';
@@ -16,6 +17,22 @@ export const projectStatusEnum = pgEnum('project_status', [
     'ACTIVE',
     'COMPLETED',
     'ON_HOLD',
+]);
+// Task status
+export const taskStatusEnum = pgEnum('task_status', [
+    'TODO',
+    'IN_PROGRESS',
+    'IN_REVIEW',
+    'COMPLETED',
+    'CANCELLED',
+]);
+
+// Task priority
+export const taskPriorityEnum = pgEnum('task_priority', [
+    'LOW',
+    'MEDIUM',
+    'HIGH',
+    'URGENT',
 ]);
 
 // Users table
@@ -65,6 +82,36 @@ export const projects = pgTable('projects', {
     startDate: date('start_date', { mode: 'string' }),
 
     endDate: date('end_date', { mode: 'string' }),
+
+    createdAt: timestamp('created_at')
+        .defaultNow()
+        .notNull(),
+
+    updatedAt: timestamp('updated_at')
+        .defaultNow()
+        .notNull(),
+});
+
+export const tasks = pgTable('tasks', {
+    id: serial('id').primaryKey(),
+
+    projectId: integer('project_id')
+        .notNull()
+        .references(() => projects.id, { onDelete: 'cascade' }),
+
+    title: varchar('title', { length: 255 }).notNull(),
+
+    description: text('description'),
+
+    status: taskStatusEnum('status')
+        .notNull()
+        .default('TODO'),
+
+    priority: taskPriorityEnum('priority')
+        .notNull()
+        .default('MEDIUM'),
+
+    dueDate: date('due_date', { mode: 'string' }),
 
     createdAt: timestamp('created_at')
         .defaultNow()
