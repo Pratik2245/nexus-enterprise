@@ -7,7 +7,7 @@ export const errorHandler = (
     res: Response,
     next: NextFunction
 ) => {
-    console.error('Error:', error);
+    console.error('PROJECT API ERROR:', error);
 
     if (res.headersSent) {
         return next(error);
