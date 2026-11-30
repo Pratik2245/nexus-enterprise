@@ -34,7 +34,10 @@ export const taskPriorityEnum = pgEnum('task_priority', [
     'HIGH',
     'URGENT',
 ]);
-
+export const employeeStatusEnum = pgEnum('employee_status', [
+    'ACTIVE',
+    'INACTIVE',
+]);
 // Users table
 export const users = pgTable(
     'users',
@@ -112,6 +115,47 @@ export const tasks = pgTable('tasks', {
         .default('MEDIUM'),
 
     dueDate: date('due_date', { mode: 'string' }),
+
+    createdAt: timestamp('created_at')
+        .defaultNow()
+        .notNull(),
+
+    updatedAt: timestamp('updated_at')
+        .defaultNow()
+        .notNull(),
+});
+
+
+export const employees = pgTable('employees', {
+    id: serial('id').primaryKey(),
+
+    employeeCode: varchar('employee_code', {
+        length: 50,
+    }).notNull().unique(),
+
+    firstName: varchar('first_name', {
+        length: 100,
+    }).notNull(),
+
+    lastName: varchar('last_name', {
+        length: 100,
+    }).notNull(),
+
+    email: varchar('email', {
+        length: 255,
+    }).notNull().unique(),
+
+    department: varchar('department', {
+        length: 100,
+    }).notNull(),
+
+    designation: varchar('designation', {
+        length: 100,
+    }).notNull(),
+
+    status: employeeStatusEnum('status')
+        .notNull()
+        .default('ACTIVE'),
 
     createdAt: timestamp('created_at')
         .defaultNow()
