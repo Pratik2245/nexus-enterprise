@@ -18,6 +18,13 @@ export const projectStatusEnum = pgEnum('project_status', [
     'COMPLETED',
     'ON_HOLD',
 ]);
+
+export const approvalStatusEnum = pgEnum('approval_status', [
+    'PENDING',
+    'APPROVED',
+    'REJECTED',
+]);
+
 // Task status
 export const taskStatusEnum = pgEnum('task_status', [
     'TODO',
@@ -156,6 +163,37 @@ export const employees = pgTable('employees', {
     status: employeeStatusEnum('status')
         .notNull()
         .default('ACTIVE'),
+
+    createdAt: timestamp('created_at')
+        .defaultNow()
+        .notNull(),
+
+    updatedAt: timestamp('updated_at')
+        .defaultNow()
+        .notNull(),
+});
+
+
+export const approvals = pgTable('approvals', {
+    id: serial('id').primaryKey(),
+
+    title: varchar('title', { length: 255 }).notNull(),
+    description: text('description'),
+
+    requestedBy: integer('requested_by')
+        .notNull()
+        .references(() => employees.id),
+
+    assignedTo: integer('assigned_to')
+        .notNull()
+        .references(() => employees.id),
+
+    status: approvalStatusEnum('status')
+        .notNull()
+        .default('PENDING'),
+
+    comments: text('comments'),
+    reviewedAt: timestamp('reviewed_at'),
 
     createdAt: timestamp('created_at')
         .defaultNow()
