@@ -3,7 +3,7 @@ import { ZodType } from 'zod';
 
 export const validate = (
     schema: ZodType,
-    property: 'body' | 'query' = 'body'
+    property: 'body' | 'query' | 'params' = 'body'
 ) => {
     return (req: Request, res: Response, next: NextFunction) => {
         const result = schema.safeParse(req[property]);
