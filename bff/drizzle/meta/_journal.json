@@ -43,6 +43,13 @@
       "when": 1796396208078,
       "tag": "0005_create-approvals-table",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796491421313,
+      "tag": "0006_create-audit-logs-table",
+      "breakpoints": true
     }
   ]
 }

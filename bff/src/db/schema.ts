@@ -18,7 +18,11 @@ export const projectStatusEnum = pgEnum('project_status', [
     'COMPLETED',
     'ON_HOLD',
 ]);
-
+export const auditActionEnum = pgEnum('audit_action', [
+    'CREATE',
+    'UPDATE',
+    'DELETE',
+]);
 export const approvalStatusEnum = pgEnum('approval_status', [
     'PENDING',
     'APPROVED',
@@ -202,4 +206,23 @@ export const approvals = pgTable('approvals', {
     updatedAt: timestamp('updated_at')
         .defaultNow()
         .notNull(),
+});
+
+export const auditLogs = pgTable('audit_logs', {
+    id: serial('id').primaryKey(),
+
+    userId: integer('user_id')
+        .references(() => employees.id, { onDelete: 'set null' }),
+
+    action: auditActionEnum('action').notNull(),
+
+    entity: varchar('entity', { length: 100 }).notNull(),
+
+    entityId: integer('entity_id'),
+
+    description: text('description').notNull(),
+
+    ipAddress: varchar('ip_address', { length: 45 }),
+
+    createdAt: timestamp('created_at').defaultNow().notNull(),
 });
